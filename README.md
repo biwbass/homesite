@@ -1,6 +1,6 @@
 # homesite
 
-Personal marketing site for Jordan Thomas — software engineer & bass player.
+Personal marketing site — software engineer & bass player.
 Plain HTML/CSS/JS served by nginx in a small container image.
 
 ## Run locally
@@ -11,45 +11,30 @@ python3 -m http.server 8000
 docker build -t homesite . && docker run -p 8080:80 homesite
 ```
 
-## Build the image
+## Deploy
 
-```sh
-docker build -t homesite:latest .
-```
+Deployment is fully GitOps, matching the rest of the biwbass homelab:
 
-## Deploy to a cluster
+1. **This repo's CI** (`.github/workflows/ci.yml`) builds a multi-arch
+   (arm64 + amd64) image on every merge to `main` and pushes it to the local
+   registry as `registry.jordanthomas.site/homesite:<short-sha>`. No floating
+   tags — the cluster policy rejects them.
+2. **The bump job** then opens a PR against `biwbass/homelab-infra` rewriting
+   the `image:` line in `apps/homesite/manifests/deployment.yaml`. It skips
+   until `BUMP_APP_CLIENT_ID` (variable) and `BUMP_APP_PRIVATE_KEY` (secret)
+   are set on this repo and the `bump-app-biwbass` installation includes it.
+3. **Argo CD** (`biwbass/homelab-infra`, `apps/homesite/`) syncs the merged
+   change: namespace, Deployment, Service, and an HTTPRoute at
+   `www.jordanthomas.site` behind the nginx-gateway.
 
-Example Kubernetes Deployment + Service:
+The site is LAN-only by default (external-dns-internal publishes the name).
+Public access needs a Cloudflare DNS record for `www.jordanthomas.site`
+pointing at the tunnel/gateway, per the note in the HTTPRoute manifest.
 
-```yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: homesite
-spec:
-  replicas: 1
-  selector:
-    matchLabels: { app: homesite }
-  template:
-    metadata:
-      labels: { app: homesite }
-    spec:
-      containers:
-        - name: homesite
-          image: homesite:latest   # point at your registry
-          ports:
-            - containerPort: 80
----
-apiVersion: v1
-kind: Service
-metadata:
-  name: homesite
-spec:
-  selector: { app: homesite }
-  ports:
-    - port: 80
-      targetPort: 80
-```
+## TODO before going live
 
-The image includes a health check (`/` returns 200), so you can add
-liveness/readiness probes pointing at port 80.
+- Replace placeholder content in `index.html`: skills, projects, band info,
+  email/social links.
+- Add a real `resume.pdf` (and uncomment it in `.gitignore` if you keep it
+  out of the repo) or drop that button.
+- Consider a favicon and an og:image for link previews.
