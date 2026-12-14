@@ -19,11 +19,11 @@ Deployment is fully GitOps, matching the rest of the biwbass homelab:
    (arm64 + amd64) image on every merge to `main` and pushes it to the local
    registry as `registry.jordanthomas.site/homesite:<short-sha>`. No floating
    tags — the cluster policy rejects them.
-2. **The bump job** then opens a PR against `biwbass/homelab-infra` rewriting
+2. **The bump job** then opens a PR against `biwbass/homelab-webapps` rewriting
    the `image:` line in `apps/homesite/manifests/deployment.yaml`. It skips
    until `BUMP_APP_CLIENT_ID` (variable) and `BUMP_APP_PRIVATE_KEY` (secret)
    are set on this repo and the `bump-app-biwbass` installation includes it.
-3. **Argo CD** (`biwbass/homelab-infra`, `apps/homesite/`) syncs the merged
+3. **Argo CD** (`biwbass/homelab-webapps`, `apps/homesite/`) syncs the merged
    change: namespace, Deployment, Service, and an HTTPRoute at
    `www.jordanthomas.site` behind the nginx-gateway.
 

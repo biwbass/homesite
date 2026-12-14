@@ -105,21 +105,20 @@ jobs:
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
 
-  # Opens the image-tag bump in homelab-infra, the same way gpu-power does.
-  # Skips until the bump App is configured here.
+  # Opens the image-tag bump in homelab-webapps, the deploy repo for the
+  # homelab web apps. Skips until the bump App is configured here.
   release:
     needs: image
     if: needs.image.result == 'success' && vars.BUMP_APP_CLIENT_ID != ''
     runs-on: biwbass
 
     env:
-      INFRA_REPO: biwbass/homelab-infra
+      DEPLOY_REPO: biwbass/homelab-webapps
       MANIFEST: apps/homesite/manifests/deployment.yaml
 
     steps:
       # A GitHub App installation token: scoped to one repo, an hour long, and
-      # unlike GITHUB_TOKEN it can reach homelab-infra and its PRs trigger
-      # validate there (which automerge waits on).
+      # unlike GITHUB_TOKEN it can reach homelab-webapps and its PRs.
       - name: Mint an installation token
         id: app-token
         uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
@@ -127,11 +126,11 @@ jobs:
           client-id: ${{ vars.BUMP_APP_CLIENT_ID }}
           private-key: ${{ secrets.BUMP_APP_PRIVATE_KEY }}
           owner: biwbass
-          repositories: homelab-infra
+          repositories: homelab-webapps
 
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          repository: ${{ env.INFRA_REPO }}
+          repository: ${{ env.DEPLOY_REPO }}
           token: ${{ steps.app-token.outputs.token }}
           path: infra
 
@@ -188,7 +187,7 @@ jobs:
         with:
           github-token: ${{ steps.app-token.outputs.token }}
           script: |
-            const [owner, repo] = process.env.INFRA_REPO.split("/");
+            const [owner, repo] = process.env.DEPLOY_REPO.split("/");
             const head = process.env.BRANCH;
             const image = `${process.env.REGISTRY}/${process.env.IMAGE_NAME}:${process.env.IMAGE_TAG}`;
             const open = await github.rest.pulls.list({ owner, repo, state: "open", head: `${owner}:${head}` });
