@@ -33,7 +33,7 @@ jobs:
 
       - name: Serve and smoke-test
         run: |
-          docker run -d --rm -p 8080:80 --name homesite-ci homesite:ci
+          docker run -d --rm -p 8080:8080 --name homesite-ci homesite:ci
           for i in $(seq 1 10); do
             code="$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/ || true)"
             [ "$code" = "200" ] && break

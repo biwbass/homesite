@@ -8,7 +8,7 @@ Plain HTML/CSS/JS served by nginx in a small container image.
 ```sh
 python3 -m http.server 8000
 # or
-docker build -t homesite . && docker run -p 8080:80 homesite
+docker build -t homesite . && docker run -p 8080:8080 homesite
 ```
 
 ## Deploy
