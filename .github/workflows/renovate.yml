@@ -1,0 +1,48 @@
+name: renovate
+
+# Thin caller for the org's reusable Renovate workflow (biwbass/.github).
+# The triggers live here because a reusable workflow cannot schedule itself;
+# the Renovate invocation, action pins and App mechanics live in the shared
+# file. renovate.json next to this file is the configuration Renovate reads.
+#
+# Needs vars.RENOVATE_APP_CLIENT_ID and secrets.RENOVATE_APP_PRIVATE_KEY,
+# and the renovate-biwbass App installed on this repo (org settings ->
+# installed GitHub Apps -> renovate-biwbass -> Repository access).
+on:
+  schedule:
+    # 03:00 UTC. Cron is always UTC while renovate.json's window is evaluated
+    # in Europe/London, so this has to sit far enough inside "before 6am on
+    # monday" to survive BST: 03:00 UTC is 03:00 GMT in winter and 04:00 BST
+    # in summer, both comfortably inside. At 05:00 UTC the summer run would
+    # land at 06:00 local and Renovate would skip it -- silently, once a year.
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      dryRun:
+        description: "Run without opening or updating any PRs"
+        type: boolean
+        default: false
+      logLevel:
+        description: "Renovate log level"
+        type: choice
+        options: [info, debug]
+        default: info
+  # A push to the Renovate config should be validated by Renovate itself
+  # rather than discovered a week later on the next scheduled run.
+  push:
+    branches: [main]
+    paths:
+      - renovate.json
+      - .github/workflows/renovate.yml
+
+jobs:
+  renovate:
+    uses: biwbass/.github/.github/workflows/renovate.yml@e310399ed4a97c6f0584ff06838b2fd1738f4e13 # v1.0.0
+    with:
+      client-id: ${{ vars.RENOVATE_APP_CLIENT_ID }}
+      dry-run: ${{ inputs.dryRun == true }}
+      log-level: ${{ inputs.logLevel || 'info' }}
+    secrets:
+      renovate-app-private-key: ${{ secrets.RENOVATE_APP_PRIVATE_KEY }}
+    permissions:
+      contents: read
