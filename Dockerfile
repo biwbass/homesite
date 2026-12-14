@@ -7,7 +7,7 @@ FROM nginxinc/nginx-unprivileged:alpine
 RUN rm /etc/nginx/conf.d/default.conf
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
-COPY index.html styles.css script.js /usr/share/nginx/html/
+COPY index.html styles.css script.js favicon.svg /usr/share/nginx/html/
 
 EXPOSE 8080
 
