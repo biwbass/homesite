@@ -15,9 +15,10 @@ docker build -t homesite . && docker run -p 8080:8080 homesite
 
 Deployment is fully GitOps, matching the rest of the biwbass homelab:
 
-1. **This repo's CI** (`.github/workflows/ci.yml`) builds a multi-arch
-   (arm64 + amd64) image on every merge to `main` and pushes it to the local
-   registry as `registry.jordanthomas.site/homesite:<short-sha>`. No floating
+1. **This repo's CI** (`.github/workflows/ci.yml`) builds an arm64 image on
+   every merge to `main` and pushes it to the local registry as
+   `registry.jordanthomas.site/homesite:<short-sha>`. arm64 only — every
+   cluster node is arm64 and the runners have no amd64 emulation. No floating
    tags — the cluster policy rejects them.
 2. **The bump job** then opens a PR against `biwbass/homelab-webapps` rewriting
    the `image:` line in `apps/homesite/manifests/deployment.yaml`. It skips

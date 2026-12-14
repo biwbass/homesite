@@ -68,16 +68,16 @@ jobs:
           printf '%s' "$REGISTRY_PASSWORD" \
             | docker login "$REGISTRY" --username "$REGISTRY_USERNAME" --password-stdin
 
-      # A docker-container builder, because the default docker driver cannot
-      # push a multi-platform manifest list. nginx:alpine ships arm64 and amd64
-      # natively, so no emulation is needed on the arm64 runners.
-      - name: Build and push (arm64, amd64)
+      # arm64 only: every node in the cluster is arm64, and the runners have
+      # no amd64 emulation (builds requesting both platforms hang on them --
+      # see the tic-tac-toe/canopy fix of 2026-12-14). nginx:alpine ships
+      # arm64 natively, and this image has no platform-specific build steps.
+      - name: Build and push (arm64)
         env:
           IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ steps.tag.outputs.sha }}
         run: |
-          docker buildx create --name homesite --driver docker-container --use
-          docker buildx build \
-            --platform linux/arm64,linux/amd64 \
+          docker build \
+            --platform linux/arm64 \
             --tag "$IMAGE" \
             --label "org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}" \
             --label "org.opencontainers.image.revision=${{ github.sha }}" \
@@ -86,9 +86,7 @@ jobs:
 
       - name: Clean up
         if: always()
-        run: |
-          docker buildx rm homesite || true
-          docker logout "$REGISTRY" || true
+        run: docker logout "$REGISTRY" || true
 
       # No :latest and no branch tag on purpose: policy/workloads.rego in
       # homelab-infra rejects both, and a floating tag would leave Argo with
