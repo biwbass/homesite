@@ -1,0 +1,6 @@
+# OS / editor cruft
+.DS_Store
+*.swp
+
+# resume until it's ready (uncomment to exclude from the repo)
+# resume.pdf

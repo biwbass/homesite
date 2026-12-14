@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jordan Thomas — Software Engineer & Bass Player</title>
+  <meta name="description" content="Software engineer and bass player building great things in code and in music." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="logo">&lt;jt /&gt;</a>
+      <button class="nav-toggle" aria-label="Toggle menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#music">Music</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <p class="hero-tag mono">// hello, world</p>
+    <h1>Jordan Thomas</h1>
+    <h2 class="hero-sub">Software Engineer <span class="amp">&</span> Bass Player</h2>
+    <p class="hero-blurb">
+      I build clean, reliable software by day and lock into the groove by night.
+      Whether it's a tight API or a tight low-end, the goal is the same: make it feel effortless.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View my work</a>
+      <a href="#contact" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="section">
+      <h3 class="section-title">About</h3>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a software engineer who cares about craft — clean code, thoughtful UX, and
+            systems that stay simple as they grow. I like learning new stacks, shipping
+            things people actually use, and automating the boring stuff.
+          </p>
+          <p>
+            When I'm not coding, I'm probably holding a bass. Playing music keeps my brain
+            creative and teaches me things code can't: listening, timing, and that the best
+            work comes from playing with other people.
+          </p>
+        </div>
+        <ul class="skills">
+          <li>Languages</li>
+          <li>Frameworks</li>
+          <li>Tools</li>
+          <li>Soft skills</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="projects" class="section section-alt">
+      <h3 class="section-title">Projects</h3>
+      <div class="card-grid">
+        <article class="card">
+          <h4>Project One</h4>
+          <p>Short description of what it does and why it's interesting. What problem did it solve? What stack did you use?</p>
+          <div class="card-links">
+            <a href="#" class="mono">live demo ↗</a>
+            <a href="#" class="mono">source ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h4>Project Two</h4>
+          <p>Short description of what it does and why it's interesting. What problem did it solve? What stack did you use?</p>
+          <div class="card-links">
+            <a href="#" class="mono">live demo ↗</a>
+            <a href="#" class="mono">source ↗</a>
+          </div>
+        </article>
+        <article class="card">
+          <h4>Project Three</h4>
+          <p>Short description of what it does and why it's interesting. What problem did it solve? What stack did you use?</p>
+          <div class="card-links">
+            <a href="#" class="mono">live demo ↗</a>
+            <a href="#" class="mono">source ↗</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="music" class="section">
+      <h3 class="section-title">Bass & Beyond</h3>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I play bass in [band / genre / local scene]. I love anything with a deep groove —
+            funk, rock, jazz, metal, whatever locks the pocket.
+          </p>
+          <p>
+            Got a band, a gig, or a session that needs a low end? Let's talk.
+          </p>
+        </div>
+        <div class="music-card">
+          <p class="mono">now playing</p>
+          <p class="music-note">🎵 Drop a link to a video, SoundCloud, or Spotify embed here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <h3 class="section-title">Contact</h3>
+      <p class="contact-blurb">
+        The fastest way to reach me is email. I'm open to [roles / collaborations / session work].
+      </p>
+      <div class="contact-links">
+        <a href="mailto:you@example.com" class="btn btn-primary">Email me</a>
+        <a href="https://github.com/yourusername" class="btn btn-ghost mono">GitHub</a>
+        <a href="https://linkedin.com/in/yourusername" class="btn btn-ghost mono">LinkedIn</a>
+        <a href="resume.pdf" class="btn btn-ghost mono">Résumé</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer mono">
+    <p>© <span id="year"></span> Jordan Thomas — built with plain HTML &amp; CSS, tuned to low A.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
