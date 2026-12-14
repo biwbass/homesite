@@ -105,16 +105,17 @@ jobs:
 
   # Opens the image-tag bump in homelab-webapps, the deploy repo for the
   # homelab web apps, through the org's reusable release workflow
-  # (biwbass/.github). Skips until the bump App is configured here.
+  # (biwbass/.github). The bump App's credentials (BUMP_APP_CLIENT_ID and
+  # BUMP_APP_PRIVATE_KEY) are org secrets, so no per-repo setup is needed.
   release:
     needs: image
-    if: needs.image.result == 'success' && vars.BUMP_APP_CLIENT_ID != ''
-    uses: biwbass/.github/.github/workflows/release.yml@e310399ed4a97c6f0584ff06838b2fd1738f4e13 # v1.0.0
+    if: needs.image.result == 'success'
+    uses: biwbass/.github/.github/workflows/release.yml@0ed6d929c93b501109128280a0b050b1620f6fa1 # v1.1.0
     with:
       image-name: homesite
       image-tag: ${{ needs.image.outputs.tag }}
       deploy-repo: biwbass/homelab-webapps
       manifest: apps/homesite/manifests/deployment.yaml
-      client-id: ${{ vars.BUMP_APP_CLIENT_ID }}
     secrets:
+      client-id: ${{ secrets.BUMP_APP_CLIENT_ID }}
       bump-app-private-key: ${{ secrets.BUMP_APP_PRIVATE_KEY }}
