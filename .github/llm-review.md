@@ -12,3 +12,11 @@ When reviewing:
   file that is served, add it to the Dockerfile COPY line too.
 - Do not suggest adding frameworks, build steps, or minification pipelines;
   the site is deliberately dependency-free.
+- The release job opens the deploy bump through the org's reusable workflow
+  (biwbass/.github). BUMP_APP_CLIENT_ID and BUMP_APP_PRIVATE_KEY are org
+  secrets visible to every repo; you cannot see the org's secret store, so do
+  not request changes because a secret "might be unset". That workflow (v1.1.1)
+  takes the client id as a *secret* — a caller's `with:` block cannot reference
+  the secrets context — and defaults the registry to
+  registry.jordanthomas.site, so the caller correctly passes neither as an
+  input.
