@@ -110,7 +110,7 @@ jobs:
   release:
     needs: image
     if: needs.image.result == 'success'
-    uses: biwbass/.github/.github/workflows/release.yml@a3d2de83fb2fb45201942b1709abc9085ffbbeaf # v1.2.0
+    uses: biwbass/.github/.github/workflows/release.yml@1b4eb6e578bb09377ba834185a7fcdf409051099 # v1.2.1
     with:
       image-name: homesite
       image-tag: ${{ needs.image.outputs.tag }}
