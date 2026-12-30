@@ -3,8 +3,8 @@
 # (Trivy KSV-0118) requires.
 FROM nginxinc/nginx-unprivileged:alpine
 
-# Remove default nginx site, serve ours
-RUN rm /etc/nginx/conf.d/default.conf
+# Overwrites the default nginx site. Keep this file free of RUN steps: CI
+# builds it for arm64 and amd64 without emulation.
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 
 COPY index.html styles.css script.js favicon.svg /usr/share/nginx/html/
